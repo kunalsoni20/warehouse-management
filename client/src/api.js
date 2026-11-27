@@ -1,6 +1,7 @@
 // One small helper for every call to the backend.
 // It adds the login token, turns the body into JSON and throws a readable error on failure.
-const BASE = import.meta.env.VITE_API_URL || '';
+// A slash at the end of the address is removed, so "https://api.example.com/" also works.
+const BASE = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '');
 
 export async function api(path, { method = 'GET', body } = {}) {
   const token = localStorage.getItem('token');

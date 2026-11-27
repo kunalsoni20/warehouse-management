@@ -17,7 +17,8 @@ export function createApp() {
   // attempt limit see the visitor's real address instead of the proxy's address.
   if (process.env.NODE_ENV === 'production') app.set('trust proxy', 1);
   // In production set CLIENT_URL to the frontend address so only it can call the API.
-  app.use(cors({ origin: process.env.CLIENT_URL || true }));
+  // A slash at the end is removed, because browsers send the address without one.
+  app.use(cors({ origin: process.env.CLIENT_URL ? process.env.CLIENT_URL.replace(/\/+$/, '') : true }));
   app.use(express.json({ limit: '100kb' }));
 
   app.get('/api/health', (req, res) => res.json({ ok: true }));
