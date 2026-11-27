@@ -179,7 +179,13 @@ Users of the app never need a key. A key, if used, is set once by the owner in t
 
 **Barcode scanning.** The `html5-qrcode` library reads the camera, decodes the code and returns the SKU text. The app then calls `/api/products/sku/:sku`. Browsers allow camera access only on `https://` pages or on `localhost`.
 
-## Deployment
+## Deploy with one click (Render Blueprint)
+
+`render.yaml` in this repository describes the whole deployment: the API and the website. On [render.com](https://render.com), choose **New, Blueprint**, pick this repository and click **Apply**. Render builds both services from GitHub and generates `JWT_SECRET` itself. The website will be at `https://kunalsoni-stockflow.onrender.com`.
+
+No database account is needed: without `DATABASE_URL` the API uses its embedded PostgreSQL and fills it with demo data. A free Render service has no permanent disk, so the data returns to the demo data whenever the service restarts. For permanent data, create a PostgreSQL database (for example on Neon) and set `DATABASE_URL` on the API service. The service names in `render.yaml` must be free on Render; if one is taken, change the name and the two addresses that use it.
+
+## Deployment (manual steps)
 
 1. **Database**: create a free PostgreSQL database (for example Neon or Render) and copy its connection string.
 2. **Backend** (for example Render web service): root directory `server`, build command `npm install`, start command `npm start`. Set `DATABASE_URL`, `JWT_SECRET`, `CLIENT_URL` and `NODE_ENV=production`.
