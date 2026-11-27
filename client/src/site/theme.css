@@ -1,0 +1,9 @@
+/* Colours of the public website pages for this project. */
+:root {
+  --site-dark: #17382d;        /* menu, hero and page title background */
+  --site-brand: #1f5c46;       /* headings accents, links, step numbers */
+  --site-accent: #e0a526;      /* main button */
+  --site-accent-ink: #1d2a26;  /* text on the main button */
+  --site-hero-accent: #f0c453; /* small label above the hero title */
+  --site-soft: #f1f6f3;        /* light section background */
+}
